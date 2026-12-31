@@ -28,4 +28,14 @@ musicToggle.addEventListener("click", () => {
     playBackgroundMusic();
 });
 
+document.addEventListener("pointerdown", event => {
+    if (event.target.closest("#musicToggle")) {
+        return;
+    }
+
+    if (musicEnabled && backgroundMusic.paused) {
+        playBackgroundMusic();
+    }
+}, { once: true });
+
 playBackgroundMusic();
