@@ -311,6 +311,152 @@ h1 span {
     animation: rise .9s ease both;
 }
 
+/* NEW YEAR WELCOME */
+
+.welcome-splash {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #44204eeF, #14091df7 72%);
+    opacity: 1;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.welcome-splash.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-message {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    text-align: center;
+    animation: welcome-pop .8s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.welcome-message p {
+    margin: 0 0 14px;
+    color: #ffe4b5;
+    font: 12px Arial, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.welcome-message h1 {
+    margin: 0;
+    color: var(--cream);
+    font-size: clamp(2.5rem, 11vw, 5rem);
+    line-height: 1.12;
+    text-shadow: 0 0 28px #ff8db577;
+}
+
+.welcome-message h1 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.welcome-sparkle {
+    margin-top: 22px;
+    color: var(--gold);
+    font: 24px Arial, sans-serif;
+    animation: welcome-heartbeat 1s ease-in-out infinite alternate;
+}
+
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    color: var(--gold);
+}
+
+.firework-one {
+    top: 28%;
+    left: 24%;
+}
+
+.firework-two {
+    top: 24%;
+    right: 24%;
+    color: var(--pink);
+    animation-delay: .45s;
+}
+
+.firework-three {
+    top: 66%;
+    left: 50%;
+    color: #b8d7ff;
+    animation-delay: .9s;
+}
+
+.firework::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow:
+        0 -42px 0 1px currentColor,
+        21px -36px 0 1px currentColor,
+        36px -21px 0 1px currentColor,
+        42px 0 0 1px currentColor,
+        36px 21px 0 1px currentColor,
+        21px 36px 0 1px currentColor,
+        0 42px 0 1px currentColor,
+        -21px 36px 0 1px currentColor,
+        -36px 21px 0 1px currentColor,
+        -42px 0 0 1px currentColor,
+        -36px -21px 0 1px currentColor,
+        -21px -36px 0 1px currentColor;
+    animation: firework-burst 1.6s ease-out infinite;
+}
+
+.firework-two::before {
+    animation-delay: .45s;
+}
+
+.firework-three::before {
+    animation-delay: .9s;
+}
+
+.welcome-hearts span {
+    position: absolute;
+    bottom: -40px;
+    color: var(--pink);
+    font: 22px Arial, sans-serif;
+    opacity: 0;
+    animation: welcome-heart-float 3.2s ease-in infinite;
+}
+
+.welcome-hearts span:nth-child(1) {
+    left: 12%;
+}
+
+.welcome-hearts span:nth-child(2) {
+    left: 32%;
+    animation-delay: .7s;
+}
+
+.welcome-hearts span:nth-child(3) {
+    left: 58%;
+    animation-delay: 1.4s;
+}
+
+.welcome-hearts span:nth-child(4) {
+    left: 76%;
+    animation-delay: .35s;
+}
+
+.welcome-hearts span:nth-child(5) {
+    left: 90%;
+    animation-delay: 1.8s;
+}
+
 /* CARTOON CHARACTERS */
 
 .scene {
@@ -837,6 +983,57 @@ footer {
     }
 }
 
+@keyframes welcome-pop {
+    from {
+        opacity: 0;
+        transform: scale(.8) translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes welcome-heartbeat {
+    to {
+        transform: scale(1.18);
+        text-shadow: 0 0 16px #ff8db5;
+    }
+}
+
+@keyframes firework-burst {
+    0% {
+        opacity: 0;
+        transform: scale(.08);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+@keyframes welcome-heart-float {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(-12deg) scale(.7);
+    }
+
+    20% {
+        opacity: .85;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-75vh) rotate(18deg) scale(1.2);
+    }
+}
+
 /* RESPONSIVE */
 
 @media (min-width: 600px) {
@@ -891,6 +1088,10 @@ footer {
     *::after {
         animation: none !important;
         transition: none !important;
+    }
+
+    .welcome-splash {
+        transition: none;
     }
 
 }
