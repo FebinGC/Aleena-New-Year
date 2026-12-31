@@ -1,0 +1,786 @@
+:root {
+    --night: #180d2b;
+    --plum: #321746;
+    --pink: #ff8db5;
+    --gold: #ffd98a;
+    --cream: #fff8f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--cream);
+    font-family: Georgia, serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 5%,
+            #56305e,
+            #241333 40%,
+            #10091e
+        );
+
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 12% 22%, white 45%, transparent 55%),
+        radial-gradient(1px 1px at 73% 17%, #ffe2a8 45%, transparent 55%),
+        radial-gradient(2px 2px at 82% 68%, white 45%, transparent 55%),
+        radial-gradient(1px 1px at 28% 78%, #ffc4dc 45%, transparent 55%);
+
+    opacity: .65;
+}
+
+.container {
+    width: min(100% - 28px, 720px);
+    margin: auto;
+    padding: 40px 0 60px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font: 11px Arial, sans-serif;
+    color: #f6c7d9;
+}
+
+h1 {
+    font-size: clamp(2.35rem, 10vw, 4.5rem);
+    margin: 14px 0 10px;
+    font-weight: normal;
+}
+
+h1 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.subtitle {
+    font: 14px/1.7 Arial, sans-serif;
+    color: #e9dce9;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+    margin: 30px auto 15px;
+}
+
+.countdown-section h2 {
+    font-size: 21px;
+    font-weight: normal;
+    color: var(--gold);
+}
+
+.countdown-subtitle {
+    font: 13px/1.6 Arial, sans-serif;
+    color: #e9dce9;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px auto;
+}
+
+.time-box {
+    width: 75px;
+    padding: 15px 5px;
+
+    background: linear-gradient(
+        145deg,
+        #56305e,
+        #291437
+    );
+
+    border: 1px solid #ff8db566;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px #0004;
+}
+
+.time-box span {
+    display: block;
+    font-size: 29px;
+    font-weight: bold;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+    display: block;
+    font: 9px Arial, sans-serif;
+    letter-spacing: 1px;
+    color: #f6c7d9;
+    margin-top: 7px;
+}
+
+.waiting-text {
+    color: #ffb6d0;
+    font: 13px Arial, sans-serif;
+}
+
+/* GIFT */
+
+.gift-area {
+    margin: 40px auto 18px;
+    min-height: 265px;
+
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.gift {
+    width: 156px;
+    height: 132px;
+    position: relative;
+
+    filter: drop-shadow(0 12px 22px #0008);
+
+    animation: bob 2.8s ease-in-out infinite;
+}
+
+.gift.locked {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.gift.unlocked {
+    cursor: pointer;
+}
+
+.gift:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 8px;
+}
+
+.gift.locked::after {
+    content: "🔒";
+    position: absolute;
+    z-index: 10;
+    top: 55px;
+    left: 65px;
+    font-size: 27px;
+}
+
+.box {
+    position: absolute;
+    bottom: 0;
+    left: 8px;
+
+    width: 140px;
+    height: 96px;
+
+    border-radius: 8px 8px 13px 13px;
+
+    background: linear-gradient(
+        135deg,
+        #e94f8d,
+        #a82d68
+    );
+
+    border: 2px solid #ffb6d0;
+}
+
+.lid {
+    position: absolute;
+    left: 0;
+    top: 22px;
+
+    width: 156px;
+    height: 28px;
+
+    border-radius: 7px;
+
+    background: linear-gradient(
+        135deg,
+        #ffb6d0,
+        #e85c98
+    );
+
+    border: 2px solid #ffd0df;
+
+    z-index: 2;
+
+    transform-origin: 12% 90%;
+    transition: transform .8s ease;
+}
+
+.ribbon-v {
+    position: absolute;
+    left: 67px;
+    top: 23px;
+
+    width: 22px;
+    height: 105px;
+
+    background: linear-gradient(
+        90deg,
+        #ffe5a0,
+        #d99a3d,
+        #ffe8ad
+    );
+
+    z-index: 3;
+}
+
+.ribbon-h {
+    position: absolute;
+    left: 8px;
+    top: 65px;
+
+    width: 140px;
+    height: 17px;
+
+    background: #ffd98a;
+    z-index: 2;
+}
+
+.bow {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 58px;
+    width: 42px;
+    height: 30px;
+}
+
+.bow:before,
+.bow:after {
+    content: "";
+    position: absolute;
+
+    width: 24px;
+    height: 20px;
+
+    border: 7px solid var(--gold);
+    border-radius: 70% 70% 15% 70%;
+}
+
+.bow:after {
+    left: 17px;
+    transform: scaleX(-1) rotate(25deg);
+}
+
+.sparkle {
+    position: absolute;
+    color: var(--gold);
+    font-size: 22px;
+    animation: twinkle 1.4s infinite alternate;
+}
+
+.s1 {
+    top: 15%;
+    left: 18%;
+}
+
+.s2 {
+    top: 23%;
+    right: 15%;
+}
+
+.s3 {
+    bottom: 13%;
+    right: 22%;
+}
+
+.tap {
+    font: 12px Arial, sans-serif;
+    letter-spacing: .1em;
+    color: #f6c7d9;
+}
+
+/* OPENED PAGE */
+
+.open-page .message {
+    display: block;
+    animation: rise .9s ease both;
+}
+
+/* CARTOON CHARACTERS */
+
+.scene {
+    height: 230px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    margin: 10px auto 0;
+}
+
+.cartoon-pair {
+    height: 190px;
+    width: 270px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    position: relative;
+}
+
+.human {
+    width: 100px;
+    height: 174px;
+
+    position: relative;
+    flex: none;
+
+    transform-origin: bottom center;
+
+    animation: character-bob 2.3s ease-in-out infinite;
+}
+
+.human.girl {
+    height: 145px;
+    width: 91px;
+    animation-delay: .35s;
+}
+
+.face {
+    position: absolute;
+    z-index: 4;
+
+    top: 28px;
+    left: 25px;
+
+    width: 53px;
+    height: 57px;
+
+    border-radius: 48%;
+
+    background: #f2bd9c;
+    box-shadow: inset -5px -4px 0 #d99c7e;
+}
+
+.girl .face {
+    top: 26px;
+    left: 22px;
+    width: 49px;
+    height: 52px;
+    background: #e9ad8d;
+    z-index: 7;
+}
+
+/* BOY HAIR */
+
+.boy > .hair {
+    position: absolute;
+    z-index: 5;
+
+    top: 16px;
+    left: 21px;
+
+    width: 61px;
+    height: 34px;
+
+    border-radius: 55% 50% 28% 25%;
+    background: #39251f;
+}
+
+/* GIRL CURLY HAIR */
+
+.curls {
+    position: absolute;
+    z-index: 5;
+
+    top: 11px;
+    left: 13px;
+
+    width: 68px;
+    height: 65px;
+
+    border-radius: 48%;
+
+    background:
+        radial-gradient(circle at 12px 12px, #4a2c27 0 10px, transparent 11px),
+        radial-gradient(circle at 31px 7px, #4a2c27 0 11px, transparent 12px),
+        radial-gradient(circle at 51px 13px, #4a2c27 0 11px, transparent 12px),
+        radial-gradient(circle at 7px 34px, #4a2c27 0 11px, transparent 12px),
+        radial-gradient(circle at 29px 29px, #4a2c27 0 12px, transparent 13px),
+        radial-gradient(circle at 54px 35px, #4a2c27 0 12px, transparent 13px),
+        radial-gradient(circle at 18px 51px, #4a2c27 0 10px, transparent 11px),
+        radial-gradient(circle at 45px 53px, #4a2c27 0 10px, transparent 11px);
+}
+
+.eye {
+    position: absolute;
+    top: 25px;
+    width: 5px;
+    height: 7px;
+    border-radius: 50%;
+    background: #38242a;
+    z-index: 6;
+}
+
+.eye.left {
+    left: 13px;
+}
+
+.eye.right {
+    right: 13px;
+}
+
+.smile {
+    position: absolute;
+    left: 22px;
+    top: 38px;
+    width: 12px;
+    height: 7px;
+    border-bottom: 2px solid #9b4d50;
+    border-radius: 0 0 50% 50%;
+    z-index: 6;
+}
+
+.cheek {
+    position: absolute;
+    top: 35px;
+    width: 9px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e98f8d88;
+    z-index: 6;
+}
+
+.cheek.left {
+    left: 4px;
+}
+
+.cheek.right {
+    right: 4px;
+}
+
+/* BODY */
+
+.neck {
+    position: absolute;
+    z-index: 2;
+    top: 76px;
+    left: 43px;
+    width: 17px;
+    height: 18px;
+    background: #e7ad8e;
+}
+
+.girl .neck {
+    top: 70px;
+    left: 38px;
+    width: 15px;
+    height: 16px;
+}
+
+.shirt {
+    position: absolute;
+    z-index: 3;
+    bottom: 15px;
+    left: 12px;
+    width: 78px;
+    height: 83px;
+    border-radius: 28px 28px 13px 13px;
+    background: linear-gradient(135deg, #7198ce, #486caa);
+}
+
+.girl .shirt {
+    bottom: 13px;
+    left: 9px;
+    width: 72px;
+    height: 68px;
+    background: linear-gradient(135deg, #ed91b5, #c85d91);
+}
+
+/* ARMS */
+
+.arm {
+    position: absolute;
+    z-index: 2;
+    top: 98px;
+    width: 18px;
+    height: 61px;
+    border-radius: 14px;
+    background: #f0b995;
+    transform-origin: top center;
+}
+
+.arm-left {
+    left: 8px;
+    transform: rotate(15deg);
+}
+
+.arm-right {
+    right: 5px;
+    transform: rotate(-34deg);
+    animation: offer-arm 2.4s ease-in-out infinite;
+}
+
+.girl .arm {
+    top: 86px;
+    height: 49px;
+    width: 15px;
+    background: #e9ad8d;
+}
+
+.girl .arm-left {
+    left: 4px;
+}
+
+.girl .arm-right {
+    right: 3px;
+}
+
+/* LEGS */
+
+.leg {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    width: 19px;
+    height: 34px;
+    border-radius: 0 0 9px 9px;
+    background: #26334e;
+}
+
+.leg-left {
+    left: 29px;
+}
+
+.leg-right {
+    right: 25px;
+}
+
+.girl .leg {
+    height: 27px;
+    width: 17px;
+    background: #f0d6ca;
+}
+
+.girl .leg-left {
+    left: 23px;
+}
+
+.girl .leg-right {
+    right: 20px;
+}
+
+/* FLOATING HEART */
+
+.floating-heart {
+    position: absolute;
+    z-index: 8;
+    top: 37px;
+    left: calc(50% - 10px);
+
+    font: 31px Arial, sans-serif;
+    color: #ff83ad;
+
+    text-shadow: 0 0 15px #ff8db5;
+
+    animation: heart-float 1.8s ease-in-out infinite;
+}
+
+.character-caption {
+    font: 11px Arial, sans-serif;
+    letter-spacing: .08em;
+    color: #f6c7d9;
+}
+
+/* LETTER */
+
+.note {
+    background: linear-gradient(145deg, #fff8f0, #ffe9ef);
+    color: #46223d;
+
+    border-radius: 22px;
+    padding: 25px 22px;
+    margin: 20px auto;
+
+    box-shadow: 0 20px 60px #0005;
+
+    text-align: left;
+    max-width: 560px;
+}
+
+.note h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: normal;
+    color: #9d3e6c;
+}
+
+.note p {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    color: #9d3e6c;
+}
+
+/* BIBLE VERSES */
+
+.verse {
+    border-top: 1px solid #ffffff2b;
+    margin: 28px auto 0;
+    padding: 22px 12px;
+    max-width: 540px;
+}
+
+.verse blockquote {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #ffe4b5;
+    font-style: italic;
+}
+
+.verse cite {
+    display: block;
+    font: 11px Arial, sans-serif;
+    letter-spacing: .12em;
+    margin-top: 10px;
+    color: #e9c7d8;
+}
+
+.final-wish {
+    margin-top: 24px;
+    color: var(--gold);
+    font-size: 18px;
+}
+
+/* REPLAY LINK */
+
+.replay-link {
+    display: inline-block;
+    margin-top: 18px;
+    border: 1px solid #ffc3d8;
+    background: #ffffff12;
+    color: white;
+    border-radius: 30px;
+    padding: 11px 20px;
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    font: 11px/1.7 Arial, sans-serif;
+    color: #bba9c2;
+    margin-top: 25px;
+}
+
+/* ANIMATIONS */
+
+@keyframes bob {
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes twinkle {
+    to {
+        opacity: .25;
+        transform: scale(.7) rotate(25deg);
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes character-bob {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(1deg);
+    }
+}
+
+@keyframes heart-float {
+    0%, 100% {
+        transform: translateY(3px) scale(.9);
+        opacity: .8;
+    }
+
+    50% {
+        transform: translateY(-12px) scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes offer-arm {
+    0%, 100% {
+        transform: rotate(-34deg);
+    }
+
+    50% {
+        transform: rotate(-58deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 600px) {
+
+    .container {
+        padding-top: 48px;
+    }
+
+    .note {
+        padding: 32px 38px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .countdown {
+        gap: 6px;
+    }
+
+    .time-box {
+        width: 65px;
+        padding: 12px 3px;
+    }
+
+    .time-box span {
+        font-size: 24px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
