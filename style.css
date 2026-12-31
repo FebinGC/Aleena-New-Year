@@ -378,6 +378,32 @@ h1 span {
     z-index: 7;
 }
 
+.girl .face::before,
+.girl .face::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    background: #4a2c27;
+}
+
+.girl .face::before {
+    top: -5px;
+    left: 9px;
+    width: 31px;
+    height: 9px;
+    border-radius: 50%;
+    transform: rotate(-4deg);
+}
+
+.girl .face::after {
+    top: 9px;
+    left: -5px;
+    width: 9px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 49px 0 0 #4a2c27;
+}
+
 /* BOY HAIR */
 
 .boy > .hair {
@@ -400,33 +426,101 @@ h1 span {
     position: absolute;
     z-index: 5;
 
-    top: 11px;
-    left: 13px;
+    top: 8px;
+    left: 8px;
 
-    width: 68px;
-    height: 65px;
+    width: 76px;
+    height: 72px;
 
     border-radius: 48%;
 
     background:
-        radial-gradient(circle at 12px 12px, #4a2c27 0 10px, transparent 11px),
-        radial-gradient(circle at 31px 7px, #4a2c27 0 11px, transparent 12px),
-        radial-gradient(circle at 51px 13px, #4a2c27 0 11px, transparent 12px),
-        radial-gradient(circle at 7px 34px, #4a2c27 0 11px, transparent 12px),
-        radial-gradient(circle at 29px 29px, #4a2c27 0 12px, transparent 13px),
-        radial-gradient(circle at 54px 35px, #4a2c27 0 12px, transparent 13px),
-        radial-gradient(circle at 18px 51px, #4a2c27 0 10px, transparent 11px),
-        radial-gradient(circle at 45px 53px, #4a2c27 0 10px, transparent 11px);
+        radial-gradient(circle at 10px 12px, #4a2c27 0 10px, transparent 11px),
+        radial-gradient(circle at 28px 7px, #4a2c27 0 11px, transparent 12px),
+        radial-gradient(circle at 49px 8px, #4a2c27 0 11px, transparent 12px),
+        radial-gradient(circle at 68px 14px, #4a2c27 0 10px, transparent 11px),
+        radial-gradient(circle at 5px 34px, #4a2c27 0 11px, transparent 12px),
+        radial-gradient(circle at 25px 29px, #4a2c27 0 12px, transparent 13px),
+        radial-gradient(circle at 51px 30px, #4a2c27 0 12px, transparent 13px),
+        radial-gradient(circle at 72px 36px, #4a2c27 0 11px, transparent 12px),
+        radial-gradient(circle at 11px 54px, #4a2c27 0 10px, transparent 11px),
+        radial-gradient(circle at 34px 54px, #4a2c27 0 10px, transparent 11px),
+        radial-gradient(circle at 62px 55px, #4a2c27 0 10px, transparent 11px);
+}
+
+.curls::before,
+.curls::after {
+    content: "";
+    position: absolute;
+    top: 27px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #775442 0 2px, #4a2c27 3px 100%);
+    box-shadow:
+        0 12px 0 -1px #4a2c27,
+        0 24px 0 -2px #4a2c27;
+}
+
+.curls::before {
+    left: -2px;
+}
+
+.curls::after {
+    right: -2px;
+}
+
+.hair-clip {
+    position: absolute;
+    z-index: 8;
+    top: 15px;
+    left: 64px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff8db5;
+}
+
+.hair-clip::before,
+.hair-clip::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    width: 9px;
+    height: 7px;
+    border-radius: 70% 70% 35% 70%;
+    background: #ffc1d7;
+}
+
+.hair-clip::before {
+    right: 3px;
+    transform: rotate(25deg);
+}
+
+.hair-clip::after {
+    left: 3px;
+    transform: scaleX(-1) rotate(25deg);
 }
 
 .eye {
     position: absolute;
     top: 25px;
-    width: 5px;
-    height: 7px;
+    width: 6px;
+    height: 8px;
     border-radius: 50%;
     background: #38242a;
     z-index: 6;
+}
+
+.eye::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff8f2;
 }
 
 .eye.left {
@@ -451,10 +545,10 @@ h1 span {
 .cheek {
     position: absolute;
     top: 35px;
-    width: 9px;
-    height: 5px;
+    width: 11px;
+    height: 6px;
     border-radius: 50%;
-    background: #e98f8d88;
+    background: #e98f8d99;
     z-index: 6;
 }
 
@@ -770,6 +864,22 @@ footer {
 
     .time-box span {
         font-size: 24px;
+    }
+
+}
+
+@media (max-width: 300px) {
+
+    .cartoon-pair {
+        width: 100%;
+    }
+
+    .countdown {
+        gap: 4px;
+    }
+
+    .time-box {
+        width: 59px;
     }
 
 }
